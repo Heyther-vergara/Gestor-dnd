@@ -2,7 +2,10 @@ import { describe, expect, it } from "vitest";
 
 import {
   BACKUP_FORMAT,
+  BackupExportError,
   backupFileName,
+  backupFileTooLargeError,
+  backupTooManyCharactersError,
   createBackup,
   importCharacters,
   isBackupFileTooLarge,
@@ -24,6 +27,7 @@ import { buildHomebrewItem, emptyHomebrewItemDraft } from "@/lib/homebrew";
 import { newHomebrewLibrary } from "@/lib/homebrew-storage";
 import { sampleCharacter } from "@/lib/sample-character";
 import type { Character } from "@/rules-engine/schemas";
+import { LIMITS } from "@/rules-engine/schemas/limits";
 
 function memoryStorage(): EnumerableStorage {
   const data = new Map<string, string>();
@@ -103,6 +107,30 @@ describe("createBackup / parseBackupFile", () => {
     const saved = [toSavedCharacter(named("ana", "Ana"), earlier)];
     const result = parseBackupFile(createBackup(saved, null, now));
     expect(result.ok && result.backup.homebrew).toBeNull();
+  });
+
+  it("exports the maximum number of characters and rejects one more", () => {
+    const saved = Array.from({ length: LIMITS.list }, (_, index) =>
+      toSavedCharacter(named(`personaje-${index}`, "Ana"), earlier),
+    );
+    expect(parseBackupFile(createBackup(saved, null, now)).ok).toBe(true);
+    const extra = toSavedCharacter(named("extra", "Ana"), earlier);
+    expect(() => createBackup([...saved, extra], null, now)).toThrow(
+      backupTooManyCharactersError,
+    );
+  });
+
+  it("enforces the UTF-8 size limit on export and import", () => {
+    const name = "ñ".repeat(MAX_BACKUP_FILE_BYTES / 2);
+    const saved = [toSavedCharacter(named("ana", name), earlier)];
+    expect(() => createBackup(saved, null, now)).toThrow(BackupExportError);
+    expect(() => createBackup(saved, null, now)).toThrow(
+      backupFileTooLargeError,
+    );
+    expect(parseBackupFile(JSON.stringify(name))).toEqual({
+      ok: false,
+      error: backupFileTooLargeError,
+    });
   });
 
   it("names the file with the date", () => {

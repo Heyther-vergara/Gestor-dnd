@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
+  BackupExportError,
   backupFileName,
   backupFileTooLargeError,
   createBackup,
@@ -51,8 +52,14 @@ export function BackupPanel({ characters, onImported }: Props) {
     let text: string;
     try {
       text = createBackup(characters, readHomebrew());
-    } catch {
-      setFeedback({ tone: "error", text: "No se pudo armar la copia." });
+    } catch (error) {
+      setFeedback({
+        tone: "error",
+        text:
+          error instanceof BackupExportError
+            ? error.message
+            : "No se pudo armar la copia.",
+      });
       return;
     }
     // Se arma el archivo en memoria y se "hace clic" en un enlace temporal
