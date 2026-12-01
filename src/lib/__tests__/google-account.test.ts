@@ -44,6 +44,7 @@ function memoryCloud(options: { fail?: boolean } = {}) {
       rows.set(saved.character.id, saved);
     },
     remove: async (id) => void rows.delete(id),
+    reset: async (id) => void rows.delete(id),
   };
   return { store, rows };
 }

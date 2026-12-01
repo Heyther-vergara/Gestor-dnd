@@ -139,7 +139,7 @@ export function PlayableSheet({
     // La nube va aparte y sin esperar: el resultado llega como "cloud-result".
     const saver = getCloud()?.saver;
     if (saver) {
-      if (isReset) void saver.remove(characterId);
+      if (isReset) void saver.reset(characterId);
       else void saver.save(session.character);
     }
   }, [session.character, initialCharacter, characterId, loaded, resetMode]);

@@ -17,7 +17,11 @@ import {
   savedCharacterSchema,
   writeSavedCharacter,
 } from "./character-storage";
-import type { RemoteCharacterStore } from "./character-sync";
+import {
+  CharacterDeletedError,
+  DeletedCharacter,
+  type RemoteCharacterStore,
+} from "./character-sync";
 import {
   type HomebrewLibrary,
   parseHomebrewLibrary,
@@ -163,6 +167,8 @@ export type ImportResult = {
   imported: number;
   // Ya había una copia igual o más nueva: no se pisó.
   skipped: number;
+  restoredAsNew: number;
+  pending: number;
   // La nube falló: lo importado quedó en el navegador y se sube al abrir la
   // hoja (ADR 0013).
   cloudFailed: boolean;
@@ -179,24 +185,82 @@ export async function importCharacters(
   incoming: SavedCharacter[],
 ): Promise<ImportResult> {
   const byId = new Map(existing.map((s) => [s.character.id, s]));
-  const result: ImportResult = { imported: 0, skipped: 0, cloudFailed: false };
+  const result: ImportResult = {
+    imported: 0,
+    skipped: 0,
+    restoredAsNew: 0,
+    pending: 0,
+    cloudFailed: false,
+  };
+  const deleted = new Set<string>();
 
-  for (const saved of incoming) {
-    const current = byId.get(saved.character.id);
-    if (current && Date.parse(current.savedAt) >= Date.parse(saved.savedAt)) {
+  if (remote && incoming.length > 0) {
+    try {
+      // Comprueba todos los IDs antes de importar, para poder reintentar el
+      // mismo archivo tras un fallo sin duplicar las fichas recuperadas.
+      for (const raw of await remote.list()) {
+        if (raw instanceof DeletedCharacter) {
+          deleted.add(raw.id);
+          continue;
+        }
+        const parsed = savedCharacterSchema.safeParse(raw);
+        if (!parsed.success) continue;
+        const id = parsed.data.character.id;
+        const current = byId.get(id);
+        if (
+          !current ||
+          Date.parse(parsed.data.savedAt) > Date.parse(current.savedAt)
+        ) {
+          byId.set(id, parsed.data);
+        }
+      }
+    } catch {
+      return { ...result, pending: incoming.length };
+    }
+  }
+
+  for (const original of incoming) {
+    const id = original.character.id;
+    let restored = deleted.has(id);
+    const current = byId.get(id);
+    if (
+      !restored &&
+      current &&
+      Date.parse(current.savedAt) >= Date.parse(original.savedAt)
+    ) {
       result.skipped++;
       continue;
     }
-    writeSavedCharacter(local, saved);
-    result.imported++;
-    if (remote && !result.cloudFailed) {
+
+    let saved = restored ? copyWithNewId(original) : original;
+    if (remote) {
       try {
         await remote.save(saved);
-      } catch {
-        // Sin conexión: no seguimos intentando con los demás.
-        result.cloudFailed = true;
+      } catch (error) {
+        if (error instanceof CharacterDeletedError && !restored) {
+          // El borrado pudo ocurrir entre la consulta y el guardado.
+          saved = copyWithNewId(original);
+          restored = true;
+          try {
+            await remote.save(saved);
+          } catch {
+            result.cloudFailed = true;
+          }
+        } else {
+          result.cloudFailed = true;
+        }
       }
     }
+    writeSavedCharacter(local, saved);
+    result.imported++;
+    if (restored) result.restoredAsNew++;
   }
   return result;
+}
+
+function copyWithNewId(saved: SavedCharacter): SavedCharacter {
+  return {
+    ...saved,
+    character: { ...saved.character, id: crypto.randomUUID() },
+  };
 }

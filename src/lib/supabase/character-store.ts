@@ -7,14 +7,30 @@
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-import type { RemoteCharacterStore } from "../character-sync";
+import {
+  CharacterDeletedError,
+  DeletedCharacter,
+  type RemoteCharacterStore,
+} from "../character-sync";
 import { getSupabaseClient } from "./client";
 
 const TABLE = "characters";
+const PAGE_SIZE = 100;
+
+type CharacterRow = {
+  character_id: string;
+  data: unknown;
+  deleted_at: string | null;
+};
+
+function readRow(row: CharacterRow): unknown {
+  return row.deleted_at ? new DeletedCharacter(row.character_id) : row.data;
+}
 
 // El usuario de la sesión guardada en el navegador, o null si no hay.
 async function currentUserId(supabase: SupabaseClient): Promise<string | null> {
-  const { data } = await supabase.auth.getSession();
+  const { data, error } = await supabase.auth.getSession();
+  if (error) throw error;
   return data.session?.user.id ?? null;
 }
 
@@ -43,21 +59,30 @@ export function createSupabaseCharacterStore(
       // No hace falta filtrar por usuario: RLS ya devuelve solo sus filas.
       const { data, error } = await supabase
         .from(TABLE)
-        .select("data")
+        .select("character_id, data, deleted_at")
         .eq("character_id", characterId)
         .maybeSingle();
       if (error) throw error;
       // `data` es JSONB sin tipo: se valida con Zod en `character-sync`.
-      return (data as { data: unknown } | null)?.data ?? null;
+      return data ? readRow(data as CharacterRow) : null;
     },
 
     async list() {
       if (!(await currentUserId(supabase))) return [];
       // RLS devuelve solo las filas del usuario. Cada `data` se valida con Zod
       // en `character-sync`.
-      const { data, error } = await supabase.from(TABLE).select("data");
-      if (error) throw error;
-      return ((data ?? []) as { data: unknown }[]).map((row) => row.data);
+      const characters: unknown[] = [];
+      for (let offset = 0; ; offset += PAGE_SIZE) {
+        const { data, error } = await supabase
+          .from(TABLE)
+          .select("character_id, data, deleted_at")
+          .order("character_id")
+          .range(offset, offset + PAGE_SIZE - 1);
+        if (error) throw error;
+        const rows = (data ?? []) as CharacterRow[];
+        characters.push(...rows.map(readRow));
+        if (rows.length < PAGE_SIZE) return characters;
+      }
     },
 
     async save(saved) {
@@ -70,10 +95,24 @@ export function createSupabaseCharacterStore(
         data: saved,
         updated_at: saved.savedAt,
       });
+      if (error?.code === "PT409" && error.message === "character_deleted") {
+        throw new CharacterDeletedError(error.message);
+      }
       if (error) throw error;
     },
 
     async remove(characterId) {
+      const userId = await currentUserId(supabase);
+      if (!userId) return;
+      const { error } = await supabase.from(TABLE).upsert({
+        user_id: userId,
+        character_id: characterId,
+        data: null,
+      });
+      if (error) throw error;
+    },
+
+    async reset(characterId) {
       // Sin sesión no hay filas propias que borrar.
       if (!(await currentUserId(supabase))) return;
       const { error } = await supabase
