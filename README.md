@@ -1,6 +1,6 @@
 # Gestor de personajes 5e
 
-App web responsive para crear y gestionar hojas de personaje **compatibles con 5e** (reglas SRD 5.1 y SRD 5.2.1), con contenido homebrew activable por personaje.
+App web responsive para crear y gestionar hojas de personaje con las **reglas de D&D 5e de 2024** (SRD 5.2.1), con contenido homebrew activable por personaje.
 
 Proyecto de portafolio y aprendizaje. Plan completo en [docs/plan.md](docs/plan.md).
 
