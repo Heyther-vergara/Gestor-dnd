@@ -15,7 +15,11 @@ import {
   listLocalCharacters,
   savedCharacterSchema,
 } from "./character-storage";
-import type { RemoteCharacterStore } from "./character-sync";
+import {
+  CharacterDeletedError,
+  DeletedCharacter,
+  type RemoteCharacterStore,
+} from "./character-sync";
 
 export type GoogleAuth = {
   // Qué sesión hay en este navegador.
@@ -113,16 +117,30 @@ export async function uploadLocalCharacters(
 ): Promise<boolean> {
   try {
     const inCloud = new Map<string, string>();
+    const deleted = new Set<string>();
     for (const raw of await remote.list()) {
+      if (raw instanceof DeletedCharacter) {
+        deleted.add(raw.id);
+        continue;
+      }
       const parsed = savedCharacterSchema.safeParse(raw);
       if (parsed.success) {
         inCloud.set(parsed.data.character.id, parsed.data.savedAt);
       }
     }
     for (const saved of listLocalCharacters(local)) {
+      if (deleted.has(saved.character.id)) {
+        clearCharacter(local, saved.character.id);
+        continue;
+      }
       const cloudDate = inCloud.get(saved.character.id);
       if (!cloudDate || Date.parse(saved.savedAt) > Date.parse(cloudDate)) {
-        await remote.save(saved);
+        try {
+          await remote.save(saved);
+        } catch (error) {
+          if (!(error instanceof CharacterDeletedError)) throw error;
+          clearCharacter(local, saved.character.id);
+        }
       }
     }
     return true;

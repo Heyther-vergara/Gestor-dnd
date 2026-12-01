@@ -15,7 +15,11 @@ import {
   listLocalCharacters,
   toSavedCharacter,
 } from "@/lib/character-storage";
-import type { RemoteCharacterStore } from "@/lib/character-sync";
+import {
+  CharacterDeletedError,
+  DeletedCharacter,
+  type RemoteCharacterStore,
+} from "@/lib/character-sync";
 import { buildHomebrewItem, emptyHomebrewItemDraft } from "@/lib/homebrew";
 import { newHomebrewLibrary } from "@/lib/homebrew-storage";
 import { sampleCharacter } from "@/lib/sample-character";
@@ -38,12 +42,16 @@ function memoryCloud(options: { fail?: boolean } = {}) {
   const rows = new Map<string, unknown>();
   const store: RemoteCharacterStore = {
     load: async (id) => rows.get(id) ?? null,
-    list: async () => [...rows.values()],
+    async list() {
+      if (options.fail) throw new Error("offline");
+      return [...rows.values()];
+    },
     async save(saved) {
       if (options.fail) throw new Error("offline");
       rows.set(saved.character.id, saved);
     },
     remove: async (id) => void rows.delete(id),
+    reset: async (id) => void rows.delete(id),
   };
   return { store, rows };
 }
@@ -198,7 +206,11 @@ describe("importCharacters", () => {
 
     const result = await importCharacters(local, cloud.store, [], [ana]);
 
-    expect(result).toEqual({ imported: 1, skipped: 0, cloudFailed: false });
+    expect(result).toMatchObject({
+      imported: 1,
+      pending: 0,
+      cloudFailed: false,
+    });
     expect(listLocalCharacters(local)).toEqual([ana]);
     expect(cloud.rows.get("ana")).toEqual(ana);
   });
@@ -223,20 +235,64 @@ describe("importCharacters", () => {
 
     const result = await importCharacters(local, cloud.store, [mine], [backup]);
 
-    expect(result).toEqual({ imported: 0, skipped: 1, cloudFailed: false });
+    expect(result).toMatchObject({
+      imported: 0,
+      skipped: 1,
+      cloudFailed: false,
+    });
     expect(listLocalCharacters(local)).toEqual([]);
     expect(cloud.rows.size).toBe(0);
   });
 
-  // Sin conexión queda en el navegador; al abrir la hoja se sube a la nube.
-  it("keeps the browser copy when the cloud fails", async () => {
+  it("defers import when the cloud cannot confirm deletion status", async () => {
     const local = memoryStorage();
     const cloud = memoryCloud({ fail: true });
     const ana = toSavedCharacter(named("ana", "Ana"), earlier);
 
     const result = await importCharacters(local, cloud.store, [], [ana]);
 
-    expect(result).toEqual({ imported: 1, skipped: 0, cloudFailed: true });
-    expect(listLocalCharacters(local)).toEqual([ana]);
+    expect(result).toMatchObject({ imported: 0, pending: 1 });
+    expect(listLocalCharacters(local)).toEqual([]);
+  });
+
+  it("restores a deleted character under a new ID", async () => {
+    const local = memoryStorage();
+    const cloud = memoryCloud();
+    const ana = toSavedCharacter(named("ana", "Ana"), earlier);
+    const deletion = new DeletedCharacter("ana");
+    cloud.rows.set("ana", deletion);
+
+    const result = await importCharacters(local, cloud.store, [], [ana]);
+
+    expect(result).toMatchObject({ imported: 1, restoredAsNew: 1 });
+    const [saved] = listLocalCharacters(local);
+    expect(saved.character.id).not.toBe("ana");
+    expect(saved.character).toEqual({
+      ...ana.character,
+      id: saved.character.id,
+    });
+    expect(cloud.rows.get("ana")).toBe(deletion);
+    expect(cloud.rows.get(saved.character.id)).toEqual(saved);
+  });
+
+  it("restores under a new ID when deletion wins during import", async () => {
+    const local = memoryStorage();
+    const cloud = memoryCloud();
+    const save = cloud.store.save;
+    cloud.store.save = async (saved) => {
+      if (saved.character.id === "ana") {
+        cloud.rows.set("ana", new DeletedCharacter("ana"));
+        throw new CharacterDeletedError();
+      }
+      await save(saved);
+    };
+    const ana = toSavedCharacter(named("ana", "Ana"), earlier);
+
+    const result = await importCharacters(local, cloud.store, [], [ana]);
+
+    expect(result).toMatchObject({ imported: 1, restoredAsNew: 1, pending: 0 });
+    const [saved] = listLocalCharacters(local);
+    expect(saved.character.id).not.toBe("ana");
+    expect(cloud.rows.get(saved.character.id)).toEqual(saved);
   });
 });

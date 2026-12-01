@@ -24,12 +24,19 @@ import {
 
 // Lo mínimo que necesitamos de la nube. `load` devuelve lo guardado sin
 // validar (`unknown`): viene de afuera y se valida con Zod aquí.
+export class DeletedCharacter {
+  constructor(readonly id: string) {}
+}
+
+export class CharacterDeletedError extends Error {}
+
 export type RemoteCharacterStore = {
   load(characterId: string): Promise<unknown | null>;
   // Todos los personajes del usuario, sin validar.
   list(): Promise<unknown[]>;
   save(saved: SavedCharacter): Promise<void>;
   remove(characterId: string): Promise<void>;
+  reset(characterId: string): Promise<void>;
 };
 
 // De dónde salió el personaje que se muestra.
@@ -59,15 +66,19 @@ export async function loadAndSync(
   if (!remote)
     return { character: localSaved?.character ?? null, where: "local" };
 
-  let remoteSaved: SavedCharacter | null;
+  let raw: unknown;
   try {
-    const raw = await remote.load(characterId);
-    const parsed = raw === null ? null : parseSavedCharacter(raw, characterId);
-    remoteSaved = parsed?.status === "loaded" ? parsed.saved : null;
+    raw = await remote.load(characterId);
   } catch {
     // Sin conexión o la nube falló: seguimos con la copia local.
     return { character: localSaved?.character ?? null, where: "local" };
   }
+  if (raw instanceof DeletedCharacter) {
+    clearCharacter(local, characterId);
+    return { character: null, where: "cloud" };
+  }
+  const parsed = raw === null ? null : parseSavedCharacter(raw, characterId);
+  const remoteSaved = parsed?.status === "loaded" ? parsed.saved : null;
 
   const newest =
     options.preferRemote && remoteSaved
@@ -77,7 +88,11 @@ export async function loadAndSync(
 
   try {
     if (newest !== remoteSaved) await remote.save(newest);
-  } catch {
+  } catch (error) {
+    if (error instanceof CharacterDeletedError) {
+      clearCharacter(local, characterId);
+      return { character: null, where: "cloud" };
+    }
     return { character: newest.character, where: "local" };
   }
   if (newest !== localSaved) writeSavedCharacter(local, newest);
@@ -101,6 +116,11 @@ export async function listCharacters(
   if (remote) {
     try {
       for (const raw of await remote.list()) {
+        if (raw instanceof DeletedCharacter) {
+          byId.delete(raw.id);
+          clearCharacter(local, raw.id);
+          continue;
+        }
         const parsed = savedCharacterSchema.safeParse(raw);
         if (!parsed.success) continue;
         const saved = parsed.data;
@@ -159,7 +179,7 @@ function pickNewest(
 // anterior.
 type RemoteWrite =
   | { kind: "save"; saved: SavedCharacter }
-  | { kind: "remove"; characterId: string };
+  | { kind: "reset"; characterId: string };
 
 export function createRemoteSaver(
   remote: RemoteCharacterStore,
@@ -174,7 +194,7 @@ export function createRemoteSaver(
       pending = null;
       try {
         if (next.kind === "save") await remote.save(next.saved);
-        else await remote.remove(next.characterId);
+        else await remote.reset(next.characterId);
         onResult(true);
       } catch {
         onResult(false);
@@ -196,6 +216,6 @@ export function createRemoteSaver(
     save: (character: Character, now: Date = new Date()) =>
       enqueue({ kind: "save", saved: toSavedCharacter(character, now) }),
     // "Volver al estado inicial" borra la copia de la nube.
-    remove: (characterId: string) => enqueue({ kind: "remove", characterId }),
+    reset: (characterId: string) => enqueue({ kind: "reset", characterId }),
   };
 }

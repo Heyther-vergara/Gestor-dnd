@@ -8,7 +8,9 @@ import {
   toSavedCharacter,
 } from "@/lib/character-storage";
 import {
+  CharacterDeletedError,
   createRemoteSaver,
+  DeletedCharacter,
   deleteCharacter,
   listCharacters,
   loadAndSync,
@@ -49,9 +51,16 @@ function memoryCloud(options: { fail?: boolean } = {}) {
     async save(saved) {
       calls.push(`save:${saved.character.playState.damageTaken}`);
       if (options.fail) throw new Error("offline");
+      if (rows.get(saved.character.id) instanceof DeletedCharacter) {
+        throw new CharacterDeletedError();
+      }
       rows.set(saved.character.id, saved);
     },
     async remove(id) {
+      if (options.fail) throw new Error("offline");
+      rows.set(id, new DeletedCharacter(id));
+    },
+    async reset(id) {
       calls.push(`remove:${id}`);
       if (options.fail) throw new Error("offline");
       rows.delete(id);
@@ -164,7 +173,7 @@ describe("createRemoteSaver", () => {
 
     const first = saver.save(hurt(1));
     void saver.save(hurt(2));
-    void saver.remove(id);
+    void saver.reset(id);
     await first;
 
     expect(cloud.calls).toEqual(["save:1", `remove:${id}`]);
@@ -280,8 +289,43 @@ describe("deleteCharacter", () => {
     expect(await deleteCharacter(local, cloud.store, id)).toBe(true);
 
     expect(local.data.has(characterStorageKey(id))).toBe(false);
-    expect(cloud.rows.has(id)).toBe(false);
+    expect(cloud.rows.get(id)).toEqual(new DeletedCharacter(id));
     expect((await listCharacters(local, cloud.store)).characters).toEqual([]);
+  });
+
+  it("clears stale copies from other browsers and rejects a late save", async () => {
+    const first = memoryStorage();
+    const second = memoryStorage();
+    const third = memoryStorage();
+    const cloud = memoryCloud();
+    saveCharacter(second, hurt(4), later);
+    saveCharacter(third, hurt(5), later);
+
+    expect(await deleteCharacter(first, cloud.store, id)).toBe(true);
+    await expect(
+      cloud.store.save(toSavedCharacter(hurt(6), later)),
+    ).rejects.toBeInstanceOf(CharacterDeletedError);
+    expect(await loadAndSync(second, cloud.store, id)).toEqual({
+      character: null,
+      where: "cloud",
+    });
+    expect((await listCharacters(third, cloud.store)).characters).toEqual([]);
+    expect(second.data.size).toBe(0);
+    expect(third.data.size).toBe(0);
+  });
+
+  it("clears a local copy when deletion wins between loading and saving", async () => {
+    const local = memoryStorage();
+    const cloud = memoryCloud();
+    saveCharacter(local, hurt(4), later);
+    await cloud.store.remove(id);
+    cloud.store.load = async () => null;
+
+    expect(await loadAndSync(local, cloud.store, id)).toEqual({
+      character: null,
+      where: "cloud",
+    });
+    expect(local.data.size).toBe(0);
   });
 
   it("removes it from the browser when there is no cloud", async () => {

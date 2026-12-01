@@ -119,6 +119,16 @@ export function BackupPanel({ characters, onImported }: Props) {
           `${result.skipped} ya estaban aquí con cambios más nuevos y no se tocaron.`,
         );
       }
+      if (result.restoredAsNew > 0) {
+        parts.push(
+          `Personajes borrados recuperados como fichas nuevas: ${result.restoredAsNew}.`,
+        );
+      }
+      if (result.pending > 0) {
+        parts.push(
+          `Quedaron ${result.pending} sin importar. Vuelve a abrir el archivo cuando se pueda consultar la nube.`,
+        );
+      }
       const note = homebrewNotes[merge.status];
       if (note) parts.push(note);
       if (result.cloudFailed) {
@@ -126,7 +136,10 @@ export function BackupPanel({ characters, onImported }: Props) {
           "Sin conexión con la nube: quedaron en este navegador y se subirán al abrirlos.",
         );
       }
-      setFeedback({ tone: "ok", text: parts.join(" ") });
+      setFeedback({
+        tone: result.pending > 0 ? "error" : "ok",
+        text: parts.join(" "),
+      });
       onImported();
     } catch {
       setFeedback({ tone: "error", text: "No se pudo importar la copia." });
