@@ -36,6 +36,9 @@ export const BACKUP_FORMAT = "gestor-dnd/backup";
 export const MAX_BACKUP_FILE_BYTES = 5_000_000;
 
 export const backupFileTooLargeError = `El archivo es demasiado grande (máximo ${MAX_BACKUP_FILE_BYTES / 1_000_000} MB).`;
+export const backupTooManyCharactersError = `La copia supera el máximo de ${LIMITS.list} personajes.`;
+
+export class BackupExportError extends Error {}
 
 export function isBackupFileTooLarge(bytes: number): boolean {
   return bytes > MAX_BACKUP_FILE_BYTES;
@@ -71,6 +74,9 @@ export function createBackup(
   homebrew: HomebrewLibrary | null,
   now: Date = new Date(),
 ): string {
+  if (characters.length > LIMITS.list) {
+    throw new BackupExportError(backupTooManyCharactersError);
+  }
   const file: z.input<typeof backupFileSchema> = {
     format: BACKUP_FORMAT,
     version: 1,
@@ -79,7 +85,18 @@ export function createBackup(
     homebrew: homebrew ? toStoredHomebrew(homebrew) : null,
   };
   // Con sangría: así se puede abrir y leer en cualquier editor.
-  return JSON.stringify(file, null, 2);
+  const text = JSON.stringify(file, null, 2);
+  if (backupTextTooLarge(text)) {
+    throw new BackupExportError(backupFileTooLargeError);
+  }
+  return text;
+}
+
+function backupTextTooLarge(text: string): boolean {
+  return (
+    isBackupFileTooLarge(text.length) ||
+    isBackupFileTooLarge(new TextEncoder().encode(text).byteLength)
+  );
 }
 
 // "gestor-dnd-copia-2026-11-26.json"
@@ -92,7 +109,7 @@ export type ParseBackupResult =
 
 export function parseBackupFile(text: string): ParseBackupResult {
   // Defensa en profundidad: quien llama ya debería haber mirado `file.size`.
-  if (isBackupFileTooLarge(text.length)) {
+  if (backupTextTooLarge(text)) {
     return { ok: false, error: backupFileTooLargeError };
   }
   let json: unknown;
