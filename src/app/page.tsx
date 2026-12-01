@@ -9,8 +9,8 @@ export default function Home() {
         Gestor de personajes
       </h1>
       <p className="max-w-md text-muted-foreground">
-        Hojas de personaje compatibles con 5e (SRD 5.1 y 5.2.1), con contenido
-        homebrew.
+        Crea y gestiona hojas de personaje con las reglas de D&D 5e de 2024 (SRD
+        5.2.1) y contenido homebrew.
       </p>
       <div className="flex flex-wrap justify-center gap-2">
         <Button asChild>
