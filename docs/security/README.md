@@ -17,6 +17,7 @@ Proyecto personal guiado por SOC 2 e ISO/IEC 27001:2022 **sin certificar** (ADR 
 | ---------------------------------------- | ---------------------------------------------------------------------------- |
 | [`inventario.md`](inventario.md)         | Qué activos y proveedores hay, qué datos tiene cada uno y qué pasa si falla. |
 | [`riesgos.md`](riesgos.md)               | Qué puede salir mal, qué tan probable y grave es, y qué control lo mitiga.   |
+| [`respaldos.md`](respaldos.md)           | Qué se respalda, cada cuánto, y el registro de respaldos y restauraciones.   |
 | [`incidentes.md`](incidentes.md)         | Qué hacer, paso a paso, si algo sale mal.                                    |
 | [`../../SECURITY.md`](../../SECURITY.md) | Cómo reportar un fallo de forma privada.                                     |
 
