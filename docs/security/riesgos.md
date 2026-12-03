@@ -18,8 +18,10 @@ Escala simple: **Probabilidad** y **Impacto** en Baja / Media / Alta. Revisado: 
 | R10 | Una persona pierde su homebrew o sus personajes al limpiar el navegador | Media | Media   | Copia JSON; vincular con Google (ADR 0028)                                                              | Homebrew en la nube                                               |
 | R11 | La hoja muestra números incorrectos sin avisar                          | Baja  | Baja    | Avisos del motor en la hoja (ADR 0027)                                                                  | —                                                                 |
 | R12 | Alguien configura una conexión directa a Postgres que se salta RLS      | Baja  | Alta    | Hoy no hay conexión directa; `DATABASE_URL` está vacía                                                  | Decidir si Drizzle sigue en el plan (hallazgo B1 de la auditoría) |
+| R13 | Un error en el navegador pasa sin que el dueño se entere                | Media | Baja    | Pantalla de error amable (ADR 0035); revisión mensual de registros ([`monitoreo.md`](monitoreo.md))     | Herramienta de errores (p. ej. Sentry) si crecen los usuarios     |
 
 ## Riesgos aceptados
 
+- **Errores del navegador sin registro (R13):** se ven solo si alguien los reporta. Aceptable con pocos usuarios.
 - **Un solo responsable:** si el dueño no está, nadie responde a incidentes. Aceptable para un proyecto personal.
 - **Plan gratuito de Supabase y Vercel:** límites de uso; Supabase gratis no hace respaldos automáticos (ver R9). Aceptable mientras no haya usuarios que dependan de la app.
