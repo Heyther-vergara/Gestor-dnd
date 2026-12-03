@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Alegreya_Sans, Alegreya_SC, Geist_Mono } from "next/font/google";
 import { ArcaneMargins } from "@/components/arcane-margins";
+import { FeedbackLink } from "@/components/feedback-link";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { themeScript } from "@/lib/theme";
 
@@ -58,6 +59,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               Créditos y licencias
             </Link>
           </span>
+          {/* Comentarios de quien prueba la app (ADR 0038). */}
+          <FeedbackLink />
           <ThemeToggle />
         </footer>
       </body>

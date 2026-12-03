@@ -46,3 +46,13 @@ test("envía las cabeceras de seguridad", async ({ request }) => {
   expect(headers["x-content-type-options"]).toBe("nosniff");
   expect(headers["x-powered-by"]).toBeUndefined();
 });
+
+test("el pie tiene el enlace para enviar comentarios", async ({ page }) => {
+  // Abre un formulario externo en otra pestaña, sin mandar de qué página
+  // viene la persona (ADR 0038).
+  await page.goto("/characters");
+  const link = page.getByRole("link", { name: /Enviar comentarios/ });
+  await expect(link).toHaveAttribute("href", /^https:\/\//);
+  await expect(link).toHaveAttribute("target", "_blank");
+  await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+});
