@@ -105,6 +105,9 @@ export type ComputedSheet = {
   // Rasgos de clase y de subclase ya alcanzados, ordenados por nivel. La hoja
   // los muestra como texto; los que tienen efectos ya están aplicados.
   features: SheetFeature[];
+  // Rasgos de la especie y dote de origen del trasfondo, como texto (ADR
+  // 0038). Los que tienen efectos ya están aplicados.
+  originTraits: OriginTrait[];
   // Consecuencias de la armadura equipada que no son un número de la hoja.
   // La interfaz las muestra como avisos (ADR 0007).
   armorPenalties: ArmorPenalties;
@@ -191,6 +194,13 @@ export type SheetFeature = {
   level: number;
   // La clase o subclase que lo da.
   sourceId: string;
+};
+
+export type OriginTrait = {
+  name: string;
+  description: string;
+  // De dónde sale: la especie o la dote del trasfondo.
+  source: "species" | "feat";
 };
 
 export type ArmorPenalties = {
@@ -305,17 +315,27 @@ export function calculateSheet(
   // --- Juntar los efectos de todo el contenido elegido ---
   const collected: Effect[] = [];
 
+  const originTraits: OriginTrait[] = [];
   const species = find(character.speciesId, "species");
   if (species) {
     collected.push(...species.effects);
-    for (const trait of species.data.traits) collected.push(...trait.effects);
+    for (const trait of species.data.traits) {
+      collected.push(...trait.effects);
+      const { name, description } = trait;
+      originTraits.push({ name, description, source: "species" });
+    }
   }
 
+  // SRD 5.2.1, "Trasfondos": cada trasfondo da una dote de origen.
   const background = find(character.backgroundId, "background");
   if (background) {
     collected.push(...background.effects);
     const feat = find(background.data.featId, "feat");
-    if (feat) collected.push(...feat.effects);
+    if (feat) {
+      collected.push(...feat.effects);
+      const { name, description } = feat;
+      originTraits.push({ name, description, source: "feat" });
+    }
   }
 
   // Las clases encontradas, con su nivel. `starting` marca la clase inicial,
@@ -960,6 +980,7 @@ export function calculateSheet(
     saveDcs,
     toolProficiencies,
     features,
+    originTraits,
     armorPenalties: { untrainedArmor, untrainedShield, insufficientStrength },
     exhaustion: { level: exhaustionLevel, d20Penalty, speedPenalty },
     damageDefenses,

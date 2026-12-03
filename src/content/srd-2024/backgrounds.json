@@ -17,7 +17,7 @@
         "insight",
         "religion"
       ],
-      "toolProficiency": "Calligrapher's Supplies",
+      "toolProficiency": "Suministros de calígrafo",
       "startingEquipment": [
         {
           "items": [
@@ -81,7 +81,7 @@
         "arcana",
         "history"
       ],
-      "toolProficiency": "Calligrapher's Supplies",
+      "toolProficiency": "Suministros de calígrafo",
       "startingEquipment": [
         {
           "items": [
@@ -143,7 +143,7 @@
         "athletics",
         "intimidation"
       ],
-      "toolProficiency": "Choose one kind of Gaming Set (see \"Equipment\")",
+      "toolProficiency": "Elige un tipo de juego (consulta el capítulo “Equipo”)",
       "startingEquipment": [
         {
           "items": [

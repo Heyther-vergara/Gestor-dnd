@@ -129,6 +129,30 @@ const bram = (inventory: string[]) =>
     inventory: inventory.map((itemId) => ({ itemId, equipped: true })),
   });
 
+// Rasgos de origen en la hoja (ADR 0038). SRD 5.2.1, "Enano" (Como enano,
+// tienes estos atributos especiales) y "Erudito" (Dote: Iniciado en la magia).
+describe("SRD 2024 sample character: Thora's origin traits", () => {
+  const sheet = calculateSheet(thora, index);
+
+  it("lists the dwarf traits and the background feat in Spanish", () => {
+    expect(sheet.originTraits.map((t) => [t.name, t.source])).toEqual([
+      ["Visión en la oscuridad", "species"],
+      ["Resistencia enana", "species"],
+      ["Aguante enano", "species"],
+      ["Afinidad con la piedra", "species"],
+      ["Iniciado en la magia", "feat"],
+    ]);
+    expect(sheet.originTraits[0]?.description).toBe(
+      "Tienes visión en la oscuridad hasta 36 m.",
+    );
+  });
+
+  // "Competencia con herramientas: suministros de calígrafo".
+  it("shows the background tool in Spanish", () => {
+    expect(sheet.toolProficiencies).toEqual(["Suministros de calígrafo"]);
+  });
+});
+
 describe("SRD 2024 sample character: Bram, human fighter 1 with real armor", () => {
   it("has no data issues", () => {
     expect(
