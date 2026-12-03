@@ -1,0 +1,41 @@
+name: Comentarios
+description: Cuéntanos qué te gustó, qué falló o qué te gustaría ver en la app.
+title: "[Comentarios] "
+labels: ["comentarios"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ¡Gracias por probar el gestor de personajes! Este formulario es público:
+        no escribas datos personales (correo, teléfono, contraseñas).
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: ¿Qué tipo de comentario es?
+      options:
+        - Algo no funciona
+        - Una idea o mejora
+        - Algo confuso
+        - Otro
+    validations:
+      required: true
+  - type: textarea
+    id: comentario
+    attributes:
+      label: Tu comentario
+      description: Si algo falló, cuéntanos qué hacías y qué esperabas que pasara.
+    validations:
+      required: true
+  - type: input
+    id: pantalla
+    attributes:
+      label: ¿En qué pantalla estabas? (opcional)
+      placeholder: "Ej.: hoja del personaje, subir de nivel, homebrew…"
+  - type: dropdown
+    id: dispositivo
+    attributes:
+      label: ¿Desde dónde la usaste? (opcional)
+      options:
+        - Celular
+        - Tablet
+        - Computador
