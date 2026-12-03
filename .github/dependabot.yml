@@ -21,6 +21,12 @@ updates:
         update-types: [version-update:semver-major]
       - dependency-name: eslint-config-next
         update-types: [version-update:semver-major]
+      # Los tipos de Node deben coincidir con el Node de producción (24.x en
+      # package.json → engines). Con tipos de una versión más nueva, el código
+      # podría usar funciones que Node 24 no tiene: compila y falla en Vercel.
+      # Se suben a mano junto con `engines` y `.nvmrc`.
+      - dependency-name: "@types/node"
+        update-types: [version-update:semver-major]
 
   - package-ecosystem: github-actions
     directory: /
