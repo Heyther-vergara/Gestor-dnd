@@ -220,10 +220,11 @@ describe("SRD 2024 sample character: Thora, dwarf Evoker wizard 5", () => {
     });
   });
 
+  // SRD 5.2.1, "Subclase de mago: Evocador", nivel 3.
   it("has the Evoker features", () => {
     expect(
       sheet.features.filter((f) => f.sourceId === "evoker").map((f) => f.name),
-    ).toEqual(["Evocation Savant", "Potent Cantrip"]);
+    ).toEqual(["Experto en evocación", "Truco potente"]);
   });
 });
 
@@ -263,8 +264,10 @@ describe("SRD 2024 sample character: Bram, human Champion fighter 4", () => {
     expect(sheet.spellcasting).toEqual([]);
   });
 
+  // SRD 5.2.1: "Crítico mejorado" (Campeón, nivel 3); "Ataque adicional"
+  // llega en el nivel 5 de guerrero.
   it("has the class and Champion features up to level 4", () => {
-    expect(sheet.features.map((f) => f.name)).toContain("Improved Critical");
-    expect(sheet.features.map((f) => f.name)).not.toContain("Extra Attack");
+    expect(sheet.features.map((f) => f.name)).toContain("Crítico mejorado");
+    expect(sheet.features.map((f) => f.name)).not.toContain("Ataque adicional");
   });
 });

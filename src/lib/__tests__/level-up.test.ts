@@ -86,7 +86,7 @@ describe("planLevelUp", () => {
   it("lists the class features of the next level", () => {
     const plan = planFor(wizardAt(1));
     expect(plan.level).toBe(2);
-    expect(plan.features.map((f) => f.name)).toEqual(["Scholar"]);
+    expect(plan.features.map((f) => f.name)).toEqual(["Académico"]);
     expect(plan.subclassOptions).toEqual([]);
     expect(plan.needsImprovement).toBe(false);
   });

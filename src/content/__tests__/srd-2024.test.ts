@@ -113,6 +113,72 @@ describe("SRD 2024 package", () => {
     },
   );
 
+  // Rasgos copiados del SRD 5.2.1 en español (ADR 0038), no traducidos.
+  // "Rasgos de clase de guerrero" y "Rasgos de clase de mago", niveles 1 a 5.
+  it.each([
+    [
+      "fighter",
+      [
+        "Estilo de combate",
+        "Tomar aliento",
+        "Maestría con armas",
+        "Acción súbita",
+        "Mente táctica",
+        "Subclase de guerrero",
+        "Mejora de característica",
+        "Ataque adicional",
+        "Desplazamiento táctico",
+      ],
+    ],
+    [
+      "wizard",
+      [
+        "Lanzamiento de conjuros",
+        "Adepto en rituales",
+        "Recuperación arcana",
+        "Académico",
+        "Subclase de mago",
+        "Mejora de característica",
+        "Memorizar conjuro",
+      ],
+    ],
+  ])("%s has its features in Spanish", (id, names) => {
+    const cls = classes.find((c) => c.id === id);
+    expect(cls?.data.features.map((f) => f.name)).toEqual(names);
+  });
+
+  // SRD 5.2.1, guerrero, "Nivel 1: Tomar aliento" y "Nivel 1: Estilo de
+  // combate" (el PDF pone la tabla "Rasgos de guerrero" en medio del texto).
+  it("copies the Spanish SRD text of the fighter features", () => {
+    const fighter = classes.find((c) => c.id === "fighter");
+    const text = (name: string) =>
+      fighter?.data.features.find((f) => f.name === name)?.description;
+    expect(text("Tomar aliento")).toContain(
+      "recuperar una cantidad de puntos de golpe igual a 1d10 más tu nivel de guerrero.",
+    );
+    expect(text("Estilo de combate")).toBe(
+      "Has pulido tu destreza marcial y obtienes una dote de estilo de combate de tu elección (consulta el capítulo “Dotes”). Se recomienda Defensa.\n" +
+        "Cada vez que subas un nivel de guerrero, puedes sustituir la dote que hayas elegido por otra dote de estilo de combate.",
+    );
+  });
+
+  // SRD 5.2.1, "Subclase de guerrero: Campeón" y "Subclase de mago: Evocador".
+  it("copies the Spanish SRD text of the subclasses", () => {
+    const champion = subclasses.find((s) => s.id === "champion");
+    expect(champion?.description).toMatch(
+      /^Aspira a la excelencia física en combate\.\n/,
+    );
+    expect(champion?.data.features[0]).toMatchObject({
+      name: "Crítico mejorado",
+      description:
+        "Tus tiradas de ataque con armas y tus ataques sin armas pueden causar críticos con un resultado de 19 o 20 en el d20.",
+    });
+    const evoker = subclasses.find((s) => s.id === "evoker");
+    expect(evoker?.description).toMatch(
+      /^Crea efectos elementales explosivos\.\n/,
+    );
+  });
+
   // SRD 5.2.1, tabla "Rasgos de mago", "Espacios de conjuro por cada nivel de
   // conjuro", niveles 1 a 5: 2 · 3 · 4 2 · 4 3 · 4 3 2.
   it("has the wizard spell slot table", () => {
