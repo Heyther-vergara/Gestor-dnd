@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 
 import type { ComputedSheet } from "@/rules-engine/engine";
 
+import { AcShield } from "./ac-shield";
+
 // Cabecera de la hoja: nombre, subtítulo y, a la derecha, los PG y la CA.
 // Queda fija arriba al bajar (sticky), así los dos números que más cambian
 // o se consultan en combate siempre están a la vista, también en el celular.
@@ -50,16 +52,8 @@ export function SheetHeader({
             />
           </div>
         </div>
-        <div
-          className="grid shrink-0 justify-items-center rounded-sm border border-border bg-card px-2 py-0.5"
-          aria-hidden="true"
-        >
-          <span className="text-[0.6rem] font-semibold tracking-wider text-muted-foreground uppercase">
-            CA
-          </span>
-          <span className="text-lg leading-tight font-bold tabular-nums">
-            {ac}
-          </span>
+        <div aria-hidden="true">
+          <AcShield ac={ac} size="sm" />
         </div>
         {quickHp}
       </div>
