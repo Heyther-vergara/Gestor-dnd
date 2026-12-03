@@ -12,6 +12,8 @@ import { readFile, writeFile } from "node:fs/promises";
 
 import type { Content } from "@/rules-engine/schemas";
 
+import { joinLines, srdLines } from "./lib/srd-es-text.mts";
+
 type Spell = Extract<Content, { type: "spell" }>;
 type School = Spell["data"]["school"];
 
@@ -161,9 +163,7 @@ const LEVEL_LINE = new RegExp(
   `^(?:Truco de (${SCHOOL})|(${SCHOOL}) de nivel (\\d))\\b`,
   "i",
 );
-// El pie de cada página del PDF ("119 Documento de referencia...") y el
-// título del capítulo que repite arriba.
-const PAGE_FOOTER = /^\d+ Documento de referencia del sistema 5\.2\.1$/;
+// El título del capítulo que el PDF repite arriba de cada página.
 const CHAPTER_TITLE = "Descripciones de conjuros";
 // Conjuros cuyo texto el PDF guarda lejos de su título, por cómo están las
 // columnas en la página: el texto empieza en la línea indicada y llega hasta
@@ -185,52 +185,10 @@ type Parsed = {
   description: string;
 };
 
-// pdftotext deja un espacio al final de las líneas que siguen en la de abajo
-// (el renglón se cortó por el ancho de la columna) y ninguno al final de un
-// párrafo. Una palabra partida termina en guion ("mien‑" + "tras").
-function joinLines(lines: readonly string[]): string {
-  const paragraphs: string[] = [];
-  let current = "";
-  for (const raw of lines) {
-    const continues = raw.endsWith(" ");
-    const line = raw.trim();
-    if (line === "") continue;
-    if (/[‑-]$/.test(line) && !continues) {
-      current += line.slice(0, -1);
-      continue;
-    }
-    current += line;
-    if (continues) {
-      current += " ";
-    } else {
-      paragraphs.push(current.trim());
-      current = "";
-    }
-  }
-  if (current.trim()) paragraphs.push(current.trim());
-  // "Con un espacio de conjuro de nivel superior." va pegado a su texto.
-  const merged: string[] = [];
-  for (const p of paragraphs) {
-    const previous = merged.at(-1);
-    if (previous !== undefined && RUN_IN_HEADINGS.includes(previous)) {
-      merged[merged.length - 1] = `${previous} ${p}`;
-    } else {
-      merged.push(p);
-    }
-  }
-  return merged.join("\n");
-}
-
 // Recorre el capítulo y separa cada conjuro: el nombre es la línea de arriba
 // de "Evocación de nivel 3 (...)" y el texto llega hasta el próximo nombre.
 function parseSpells(text: string): Map<string, Parsed> {
-  // \u0002 es un guion de corte que el PDF deja dentro de algunas palabras
-  // ("murcié\u0002lago"): no se ve, así que se quita.
-  const lines = text
-    .replaceAll("\r", "")
-    .replaceAll("\u0002", "")
-    .split("\n")
-    .filter((l) => !PAGE_FOOTER.test(l.trim()) && l.trim() !== CHAPTER_TITLE);
+  const lines = srdLines(text).filter((l) => l.trim() !== CHAPTER_TITLE);
 
   // Índices de las líneas con el nombre de un conjuro.
   const starts: number[] = [];
@@ -279,7 +237,7 @@ function parseSpells(text: string): Map<string, Parsed> {
       range,
       components,
       duration,
-      description: joinLines(block.slice(durationLine + 1)),
+      description: joinLines(block.slice(durationLine + 1), RUN_IN_HEADINGS),
     });
   });
 
@@ -288,7 +246,7 @@ function parseSpells(text: string): Map<string, Parsed> {
     const from = lines.findIndex((l) => l.startsWith(firstLine));
     if (!spell || from < 0) continue;
     const to = starts.find((s) => s > from) ?? lines.length;
-    spell.description = joinLines(lines.slice(from, to));
+    spell.description = joinLines(lines.slice(from, to), RUN_IN_HEADINGS);
   }
   return spells;
 }

@@ -1,8 +1,8 @@
 import type { SheetFeature } from "@/rules-engine/engine";
 
-// Rasgos de clase y subclase ya ganados (ADR 0016). El texto viene del SRD en
-// inglés, como el resto del contenido importado; se abre al tocarlo para que
-// la hoja no sea larguísima en el celular.
+// Rasgos de clase y subclase ya ganados (ADR 0016), con el texto del SRD en
+// español (ADR 0038). Se abre al tocarlo para que la hoja no sea larguísima en
+// el celular.
 export function FeatureList({ features }: { features: SheetFeature[] }) {
   return (
     <ul className="grid gap-2">
