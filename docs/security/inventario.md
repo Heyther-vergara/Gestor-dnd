@@ -27,6 +27,6 @@ Revisado: 2026-11-26.
 ## Respaldo
 
 - **Personajes:** cada persona puede descargar una copia JSON (ADR 0026). El plan gratis de Supabase **no hace respaldos automáticos** de la base (confirmado el 2026-12-02 en su base de conocimiento: solo Pro o superior). Se cubre con un volcado manual mensual y una prueba de restauración cada 6 meses: ver [`respaldos.md`](respaldos.md).
-- **Borrados:** borrar un personaje deja en la base una marca con su id y la fecha, sin datos (migración `20261201000000_character_deletions.sql`). La marca evita que otro navegador lo vuelva a subir. Si se borra el usuario, sus filas y marcas se borran en cascada.
+- **Borrados:** borrar un personaje deja en la base una marca con su id y la fecha, sin datos (migración `20261201000000_character_deletions.sql`). La marca evita que otro navegador lo vuelva a subir. Con "Borrar mis datos" (ADR 0034) cada persona borra su usuario, y sus filas y marcas se borran en cascada.
 - **Homebrew:** solo en el navegador y en la copia JSON.
 - **Código:** en GitHub y en la computadora del dueño.

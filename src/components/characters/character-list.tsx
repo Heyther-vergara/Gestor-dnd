@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import { BackupPanel } from "@/components/characters/backup-panel";
 import { CharacterListItem } from "@/components/characters/character-list-item";
+import { DeleteMyDataPanel } from "@/components/characters/delete-my-data-panel";
 import { GoogleAccountPanel } from "@/components/characters/google-account-panel";
 import { useHomebrewIndex } from "@/components/homebrew/content-index";
 import { Button } from "@/components/ui/button";
@@ -132,6 +133,8 @@ export function CharacterList() {
       {state.status === "loaded" && (
         <BackupPanel characters={state.characters} onImported={reload} />
       )}
+
+      {state.status === "loaded" && <DeleteMyDataPanel onDeleted={reload} />}
     </div>
   );
 }
