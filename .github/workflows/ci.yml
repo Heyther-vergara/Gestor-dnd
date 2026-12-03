@@ -75,3 +75,25 @@ jobs:
           name: playwright-results
           path: test-results/
           retention-days: 7
+
+  # Prueba de Row Level Security (ADR 0037): levanta un Supabase local en
+  # Docker con las mismas migraciones que producción y comprueba con pgTAP
+  # que nadie puede ver, editar ni borrar personajes ajenos, que sin sesión
+  # no hay acceso y que "Borrar mis datos" solo borra a quien lo pide.
+  # No usa el proyecto real ni ninguna clave.
+  rls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: supabase/setup-cli@v3
+        with:
+          version: 3.5.0
+
+      # Solo la base y Auth: lo demás (Studio, Storage, Realtime…) está
+      # apagado en supabase/config.jsonc para que arranque rápido.
+      - run: supabase start
+      - run: supabase test db
