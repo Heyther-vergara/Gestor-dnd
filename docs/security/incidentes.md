@@ -40,6 +40,13 @@ Es pública a propósito: no es un incidente. RLS protege los datos. Si hay abus
 2. Si sigue: Supabase → Project Settings → General → **Pause project**. La app sigue guardando en los navegadores.
 3. Borra las filas basura por SQL, mirando antes cuáles son.
 
+### Se perdieron o dañaron datos de la base
+
+1. Para el daño: si sigue pasando, pausa el proyecto (Project Settings → General → **Pause project**). La app sigue guardando en los navegadores.
+2. Toma el último volcado mensual ([`respaldos.md`](respaldos.md)) y restáuralo **primero en un proyecto de prueba**, con los pasos de la prueba de restauración.
+3. Compara qué falta en producción. Si hay que restaurar sobre producción, hazlo solo con las filas que faltan (`public.characters`), nunca pisando toda la base.
+4. Lo guardado después del último respaldo solo existe en los navegadores y en las copias JSON de cada persona. Pide a quien lo tenga que importe su copia JSON o vuelva a guardar el personaje.
+
 ### Un despliegue rompió la app
 
 1. Vercel → proyecto → **Deployments** → elige el último que funcionaba → **Instant Rollback** (o "Promote to Production").

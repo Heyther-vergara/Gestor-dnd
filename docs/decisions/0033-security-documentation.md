@@ -1,4 +1,4 @@
-# 0029 — Documentos de seguridad
+# 0033 — Documentos de seguridad
 
 - Fecha: 2026-11-26
 - Estado: aceptada
@@ -25,3 +25,7 @@ Controles: SOC 2 CC3.2 (riesgos), CC7.3–CC7.5 (incidentes), CC9.2 (proveedores
 - Revisar `riesgos.md` e `inventario.md` cuando se agregue un proveedor, un tipo de dato o una forma de login.
 - Revisión completa una vez al año (o tras un incidente), anotando la fecha en `docs/security/README.md`.
 - El reporte privado de vulnerabilidades y el secret scanning se activan en la configuración del repo; no se pueden activar desde el código.
+
+## Nota de numeración
+
+Este ADR se mergeó como 0029 el mismo día que el ADR 0029 de la vida rápida (otro hilo). Se renombró a 0033 el 2026-12-02 para que cada número sea único. El contenido no cambió.
