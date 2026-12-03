@@ -17,6 +17,7 @@ Proyecto personal guiado por SOC 2 e ISO/IEC 27001:2022 **sin certificar** (ADR 
 | ---------------------------------------- | ---------------------------------------------------------------------------- |
 | [`inventario.md`](inventario.md)         | Qué activos y proveedores hay, qué datos tiene cada uno y qué pasa si falla. |
 | [`riesgos.md`](riesgos.md)               | Qué puede salir mal, qué tan probable y grave es, y qué control lo mitiga.   |
+| [`monitoreo.md`](monitoreo.md)           | Dónde están los registros y la revisión mensual.                             |
 | [`respaldos.md`](respaldos.md)           | Qué se respalda, cada cuánto, y el registro de respaldos y restauraciones.   |
 | [`incidentes.md`](incidentes.md)         | Qué hacer, paso a paso, si algo sale mal.                                    |
 | [`../../SECURITY.md`](../../SECURITY.md) | Cómo reportar un fallo de forma privada.                                     |
@@ -36,3 +37,4 @@ Proyecto personal guiado por SOC 2 e ISO/IEC 27001:2022 **sin certificar** (ADR 
 | P4.3 · A.5.34, A.8.10                      | Borrar un personaje deja una marca sin datos; la base impide que reviva. "Borrar mis datos" borra la cuenta y todo lo suyo | Migraciones `20261201000000_character_deletions.sql` y `20261203000000_delete_my_account.sql`, PR #48, ADR 0034 |
 | CC7.1 · A.5.7, A.8.8                       | Reporte privado de vulnerabilidades y secret scanning con push protection en GitHub (activados 2026-11-26)                 | Confirmación del dueño                                                                                          |
 | CC3, CC7.3–7.5, CC9.2 · A.5.9, A.5.19–5.26 | Inventario, riesgos, incidentes y reporte privado                                                                          | Esta carpeta y `SECURITY.md`                                                                                    |
+| CC7.2 · A.8.15, A.8.16                     | Pantallas de error con código buscable en los registros; revisión mensual de registros                                     | ADR 0035, [`monitoreo.md`](monitoreo.md)                                                                        |
