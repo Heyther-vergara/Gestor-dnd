@@ -2,7 +2,7 @@
 
 App web responsive para crear y gestionar hojas de personaje con las **reglas de D&D 5e de 2024** (SRD 5.2.1), con contenido homebrew activable por personaje.
 
-Proyecto de portafolio y aprendizaje. Plan completo en [docs/plan.md](docs/plan.md).
+Proyecto de portafolio y aprendizaje. Plan completo en [docs/plan.md](docs/plan.md). Para entender cómo se construyó y por qué, lee la [guía de construcción](docs/guia-de-construccion.md).
 
 ## Stack
 
