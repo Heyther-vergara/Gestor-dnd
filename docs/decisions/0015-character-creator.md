@@ -20,7 +20,7 @@ La base ya estaba lista para varias hojas: la tabla `characters` (ADR 0013) tien
 4. **Conjunto estándar** (SRD 5.2.1, "Paso 3": 15, 14, 13, 12, 10 y 8), con el botón "Usar el reparto sugerido para la clase" de la tabla "Conjunto estándar por clase". Es el método más simple de validar y de usar en el celular. Tirar dados y comprar por puntos quedan para después.
 5. **Id con `crypto.randomUUID()`**, generado en el navegador. Es único sin preguntarle a la base.
 6. **"Volver al estado inicial" no borra un personaje creado.** En la hoja de ejemplo borra lo guardado (el personaje vive en el código). En un personaje creado borrar lo guardado sería perder el personaje, así que `PlayableSheet` recibe `resetMode="keep"` y guarda el personaje con el estado de partida en cero.
-7. **Nombres en español** de clases, especies y trasfondos (`contentName` en `lib/format.ts`), tomados del SRD en español: el Sage es "Erudito".
+7. **Nombres en español** de clases, especies y trasfondos tomados del SRD en español: el Sage es "Erudito". (Desde ADR 0038 están en el propio contenido, no en `lib/format.ts`.)
 
 ## Consecuencias
 

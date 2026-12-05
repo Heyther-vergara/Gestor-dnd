@@ -3,7 +3,7 @@
     "id": "acolyte",
     "packageId": "srd-2024",
     "type": "background",
-    "name": "Acolyte",
+    "name": "Acólito",
     "description": "",
     "effects": [],
     "data": {
@@ -67,7 +67,7 @@
     "id": "sage",
     "packageId": "srd-2024",
     "type": "background",
-    "name": "Sage",
+    "name": "Erudito",
     "description": "",
     "effects": [],
     "data": {
@@ -129,7 +129,7 @@
     "id": "soldier",
     "packageId": "srd-2024",
     "type": "background",
-    "name": "Soldier",
+    "name": "Soldado",
     "description": "",
     "effects": [],
     "data": {

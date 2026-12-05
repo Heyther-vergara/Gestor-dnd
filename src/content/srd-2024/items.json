@@ -3,8 +3,8 @@
     "id": "amulet",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Amulet",
-    "description": "A Holy Symbol takes one of the forms in the Holy Symbol table and is bejeweled or painted to channel divine magic. A Cleric or Paladin can use a Holy Symbol as a Spellcasting Focus.\nThe table indicates whether a Holy Symbol needs to be held, worn, or borne on fabric (such as a tabard or banner) or a Shield.",
+    "name": "Amuleto (símbolo sagrado)",
+    "description": "Un símbolo sagrado puede ser uno de los objetos de la tabla “Símbolos sagrados” y está ornamentado o pintado para canalizar la magia divina. Los clérigos o paladines pueden utilizar un símbolo sagrado como canalizador mágico.\nLa tabla indica si un símbolo sagrado se debe sostener, llevar puesto o mostrar en tela (como un tabardo o un estandarte) o en un escudo.",
     "effects": [],
     "data": {
       "weight": 1,
@@ -20,7 +20,7 @@
     "id": "arrows",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Arrows",
+    "name": "Flechas",
     "description": "",
     "effects": [],
     "data": {
@@ -37,7 +37,7 @@
     "id": "battleaxe",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Battleaxe",
+    "name": "Hacha de guerra",
     "description": "",
     "effects": [],
     "data": {
@@ -67,7 +67,7 @@
     "id": "blowgun",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Blowgun",
+    "name": "Cerbatana",
     "description": "",
     "effects": [],
     "data": {
@@ -101,8 +101,8 @@
     "id": "book",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Book",
-    "description": "A Book contains fiction or nonfiction. If you consult an accurate nonfiction Book about its topic, you gain a +5 bonus to Intelligence (Arcana, History, Nature, or Religion) checks you make about that topic.",
+    "name": "Libro",
+    "description": "Un libro contiene ficción o no ficción. Si consultas un libro veraz de no ficción para saber algo sobre su materia, ganarás un bonificador de +5 a las pruebas de Inteligencia (Conocimiento arcano, Historia, Naturaleza o Religión) que hagas sobre esa materia.",
     "effects": [],
     "data": {
       "weight": 5,
@@ -118,7 +118,7 @@
     "id": "breastplate",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Breastplate",
+    "name": "Coraza",
     "description": "",
     "effects": [
       {
@@ -149,7 +149,7 @@
     "id": "calligraphers-supplies",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Calligrapher's Supplies",
+    "name": "Suministros de calígrafo",
     "description": "",
     "effects": [],
     "data": {
@@ -166,7 +166,7 @@
     "id": "chain-mail",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Chain Mail",
+    "name": "Cota de malla",
     "description": "",
     "effects": [
       {
@@ -194,7 +194,7 @@
     "id": "chain-shirt",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Chain Shirt",
+    "name": "Camisa de malla",
     "description": "",
     "effects": [
       {
@@ -225,8 +225,8 @@
     "id": "clothes-travelers",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Clothes, Traveler's",
-    "description": "Traveler's Clothes are resilient garments designed for travel in various environments.",
+    "name": "Ropas de viaje",
+    "description": "Las ropas de viaje son prendas resistentes y diseñadas para viajar por diversos entornos.",
     "effects": [],
     "data": {
       "weight": 4,
@@ -242,7 +242,7 @@
     "id": "club",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Club",
+    "name": "Garrote",
     "description": "",
     "effects": [],
     "data": {
@@ -271,7 +271,7 @@
     "id": "dagger",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Dagger",
+    "name": "Daga",
     "description": "",
     "effects": [],
     "data": {
@@ -306,7 +306,7 @@
     "id": "dart",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Dart",
+    "name": "Dardo",
     "description": "",
     "effects": [],
     "data": {
@@ -340,7 +340,7 @@
     "id": "dice",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Dice",
+    "name": "Dados",
     "description": "",
     "effects": [],
     "data": {
@@ -357,7 +357,7 @@
     "id": "dragonchess",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Dragonchess",
+    "name": "Ajedrez dragón",
     "description": "",
     "effects": [],
     "data": {
@@ -374,8 +374,8 @@
     "id": "dungeoneer-pack",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Dungeoneer's Pack",
-    "description": "A Dungeoneer's Pack contains the following items: Backpack, Caltrops, Crowbar, 2 flasks of Oil, 10 days of Rations, Rope, Tinderbox, 10 Torches, and Waterskin.",
+    "name": "Paquete de explorador de mazmorras",
+    "description": "Un paquete de explorador de mazmorras contiene los siguientes objetos: abrojos, 10 antorchas, cantimplora, cuerda, 2 frascos de aceite, mochila, palanqueta, raciones para 10 días y yesquero.",
     "effects": [],
     "data": {
       "weight": 55,
@@ -391,8 +391,8 @@
     "id": "emblem",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Emblem",
-    "description": "A Holy Symbol takes one of the forms in the Holy Symbol table and is bejeweled or painted to channel divine magic. A Cleric or Paladin can use a Holy Symbol as a Spellcasting Focus.\nThe table indicates whether a Holy Symbol needs to be held, worn, or borne on fabric (such as a tabard or banner) or a Shield.",
+    "name": "Emblema (símbolo sagrado)",
+    "description": "Un símbolo sagrado puede ser uno de los objetos de la tabla “Símbolos sagrados” y está ornamentado o pintado para canalizar la magia divina. Los clérigos o paladines pueden utilizar un símbolo sagrado como canalizador mágico.\nLa tabla indica si un símbolo sagrado se debe sostener, llevar puesto o mostrar en tela (como un tabardo o un estandarte) o en un escudo.",
     "effects": [],
     "data": {
       "weight": 0,
@@ -408,7 +408,7 @@
     "id": "flail",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Flail",
+    "name": "Mangual",
     "description": "",
     "effects": [],
     "data": {
@@ -435,7 +435,7 @@
     "id": "glaive",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Glaive",
+    "name": "Guja",
     "description": "",
     "effects": [],
     "data": {
@@ -466,7 +466,7 @@
     "id": "greataxe",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Greataxe",
+    "name": "Hacha a dos manos",
     "description": "",
     "effects": [],
     "data": {
@@ -496,7 +496,7 @@
     "id": "greatclub",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Greatclub",
+    "name": "Garrote grande",
     "description": "",
     "effects": [],
     "data": {
@@ -525,7 +525,7 @@
     "id": "greatsword",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Greatsword",
+    "name": "Espadón",
     "description": "",
     "effects": [],
     "data": {
@@ -555,7 +555,7 @@
     "id": "halberd",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Halberd",
+    "name": "Alabarda",
     "description": "",
     "effects": [],
     "data": {
@@ -586,7 +586,7 @@
     "id": "half-plate-armor",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Half-Plate Armor",
+    "name": "Media armadura",
     "description": "",
     "effects": [
       {
@@ -617,7 +617,7 @@
     "id": "hand-crossbow",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Hand Crossbow",
+    "name": "Ballesta de mano",
     "description": "",
     "effects": [],
     "data": {
@@ -652,7 +652,7 @@
     "id": "handaxe",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Handaxe",
+    "name": "Hacha de mano",
     "description": "",
     "effects": [],
     "data": {
@@ -686,8 +686,8 @@
     "id": "healers-kit",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Healer's Kit",
-    "description": "A Healer's Kit has ten uses. As a Utilize action, you can expend one of its uses to stabilize an Unconscious creature that has 0 Hit Points without needing to make a Wisdom (Medicine) check.",
+    "name": "Útiles de sanador",
+    "description": "Los útiles de sanador tienen diez usos. Como acción de utilizar, puedes gastar uno de ellos para estabilizar a una criatura inconsciente que tenga 0 puntos de golpe sin necesidad de hacer una prueba de Sabiduría (Medicina).",
     "effects": [],
     "data": {
       "weight": 3,
@@ -703,7 +703,7 @@
     "id": "heavy-crossbow",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Heavy Crossbow",
+    "name": "Ballesta pesada",
     "description": "",
     "effects": [],
     "data": {
@@ -739,7 +739,7 @@
     "id": "hide-armor",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Hide Armor",
+    "name": "Armadura de pieles",
     "description": "",
     "effects": [
       {
@@ -770,7 +770,7 @@
     "id": "javelin",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Javelin",
+    "name": "Jabalina",
     "description": "",
     "effects": [],
     "data": {
@@ -803,8 +803,8 @@
     "id": "lance",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Lance",
-    "description": "Two-handed unless mounted",
+    "name": "Lanza de caballería",
+    "description": "A dos manos (salvo montado)",
     "effects": [],
     "data": {
       "weight": 6,
@@ -834,7 +834,7 @@
     "id": "leather-armor",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Leather Armor",
+    "name": "Armadura de cuero",
     "description": "",
     "effects": [
       {
@@ -864,7 +864,7 @@
     "id": "light-crossbow",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Light Crossbow",
+    "name": "Ballesta ligera",
     "description": "",
     "effects": [],
     "data": {
@@ -899,7 +899,7 @@
     "id": "light-hammer",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Light Hammer",
+    "name": "Martillo ligero",
     "description": "",
     "effects": [],
     "data": {
@@ -933,7 +933,7 @@
     "id": "longbow",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Longbow",
+    "name": "Arco largo",
     "description": "",
     "effects": [],
     "data": {
@@ -968,7 +968,7 @@
     "id": "longsword",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Longsword",
+    "name": "Espada larga",
     "description": "",
     "effects": [],
     "data": {
@@ -998,7 +998,7 @@
     "id": "mace",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Mace",
+    "name": "Maza",
     "description": "",
     "effects": [],
     "data": {
@@ -1025,7 +1025,7 @@
     "id": "maul",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Maul",
+    "name": "Maza a dos manos",
     "description": "",
     "effects": [],
     "data": {
@@ -1055,7 +1055,7 @@
     "id": "morningstar",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Morningstar",
+    "name": "Lucero del alba",
     "description": "",
     "effects": [],
     "data": {
@@ -1082,7 +1082,7 @@
     "id": "musket",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Musket",
+    "name": "Mosquete",
     "description": "",
     "effects": [],
     "data": {
@@ -1117,7 +1117,7 @@
     "id": "padded-armor",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Padded Armor",
+    "name": "Armadura acolchada",
     "description": "",
     "effects": [
       {
@@ -1147,8 +1147,8 @@
     "id": "parchment",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Parchment",
-    "description": "One sheet of Parchment can hold about 250 handwritten words.",
+    "name": "Pergamino (hojas)",
+    "description": "En una hoja de pergamino caben unas 250 palabras escritas a mano.",
     "effects": [],
     "data": {
       "weight": 0,
@@ -1164,7 +1164,7 @@
     "id": "pike",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Pike",
+    "name": "Pica",
     "description": "",
     "effects": [],
     "data": {
@@ -1195,7 +1195,7 @@
     "id": "pistol",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Pistol",
+    "name": "Pistola",
     "description": "",
     "effects": [],
     "data": {
@@ -1229,7 +1229,7 @@
     "id": "plate-armor",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Plate Armor",
+    "name": "Armadura de placas",
     "description": "",
     "effects": [
       {
@@ -1257,7 +1257,7 @@
     "id": "playing-cards",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Playing Cards",
+    "name": "Naipes",
     "description": "",
     "effects": [],
     "data": {
@@ -1274,7 +1274,7 @@
     "id": "quarterstaff",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Quarterstaff",
+    "name": "Bastón",
     "description": "",
     "effects": [],
     "data": {
@@ -1304,8 +1304,8 @@
     "id": "quiver",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Quiver",
-    "description": "A Quiver holds up to 20 Arrows.",
+    "name": "Aljaba",
+    "description": "En una aljaba caben hasta 20 flechas.",
     "effects": [],
     "data": {
       "weight": 1,
@@ -1321,7 +1321,7 @@
     "id": "rapier",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Rapier",
+    "name": "Estoque",
     "description": "",
     "effects": [],
     "data": {
@@ -1350,8 +1350,8 @@
     "id": "reliquary",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Reliquary",
-    "description": "A Holy Symbol takes one of the forms in the Holy Symbol table and is bejeweled or painted to channel divine magic. A Cleric or Paladin can use a Holy Symbol as a Spellcasting Focus.\nThe table indicates whether a Holy Symbol needs to be held, worn, or borne on fabric (such as a tabard or banner) or a Shield.",
+    "name": "Relicario (símbolo sagrado)",
+    "description": "Un símbolo sagrado puede ser uno de los objetos de la tabla “Símbolos sagrados” y está ornamentado o pintado para canalizar la magia divina. Los clérigos o paladines pueden utilizar un símbolo sagrado como canalizador mágico.\nLa tabla indica si un símbolo sagrado se debe sostener, llevar puesto o mostrar en tela (como un tabardo o un estandarte) o en un escudo.",
     "effects": [],
     "data": {
       "weight": 2,
@@ -1367,7 +1367,7 @@
     "id": "ring-mail",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Ring Mail",
+    "name": "Cota guarnecida",
     "description": "",
     "effects": [
       {
@@ -1394,8 +1394,8 @@
     "id": "robe",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Robe",
-    "description": "A Robe has vocational or ceremonial significance. Some events and locations admit only people wearing a Robe bearing certain colors or symbols.",
+    "name": "Túnica",
+    "description": "Una túnica tiene un significado vocacional y ceremonial. Algunos eventos y lugares admiten solo a gente que vista una túnica con determinados colores o símbolos.",
     "effects": [],
     "data": {
       "weight": 1,
@@ -1411,7 +1411,7 @@
     "id": "scale-mail",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Scale Mail",
+    "name": "Cota de escamas",
     "description": "",
     "effects": [
       {
@@ -1442,8 +1442,8 @@
     "id": "scholars-pack",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Scholar's Pack",
-    "description": "A Scholar's Pack contains the following items: Backpack, Blanket, Book, Ink, Ink Pen, Lamp, 10 flasks of Oil, 10 sheets of Parchment, and Tinderbox.",
+    "name": "Paquete de erudito",
+    "description": "Un paquete de erudito contiene los siguientes objetos: 10 frascos de aceite, 10 hojas de pergamino, lámpara, libro, mochila, pluma, tinta y yesquero.",
     "effects": [],
     "data": {
       "weight": 22,
@@ -1459,7 +1459,7 @@
     "id": "scimitar",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Scimitar",
+    "name": "Cimitarra",
     "description": "",
     "effects": [],
     "data": {
@@ -1489,7 +1489,7 @@
     "id": "shield-item",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Shield",
+    "name": "Escudo",
     "description": "",
     "effects": [
       {
@@ -1512,7 +1512,7 @@
     "id": "shortbow",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Shortbow",
+    "name": "Arco corto",
     "description": "",
     "effects": [],
     "data": {
@@ -1546,7 +1546,7 @@
     "id": "shortsword",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Shortsword",
+    "name": "Espada corta",
     "description": "",
     "effects": [],
     "data": {
@@ -1576,7 +1576,7 @@
     "id": "sickle",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Sickle",
+    "name": "Hoz",
     "description": "",
     "effects": [],
     "data": {
@@ -1605,7 +1605,7 @@
     "id": "sling",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Sling",
+    "name": "Honda",
     "description": "",
     "effects": [],
     "data": {
@@ -1638,7 +1638,7 @@
     "id": "spear",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Spear",
+    "name": "Lanza",
     "description": "",
     "effects": [],
     "data": {
@@ -1673,8 +1673,8 @@
     "id": "spellbook",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Spellbook",
-    "description": "Essential for wizards, a spellbook is a leather-bound tome with 100 blank vellum pages suitable for recording spells.",
+    "name": "Libro de conjuros",
+    "description": "",
     "effects": [],
     "data": {
       "weight": 3,
@@ -1690,7 +1690,7 @@
     "id": "splint-armor",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Splint Armor",
+    "name": "Armadura de bandas",
     "description": "",
     "effects": [
       {
@@ -1718,7 +1718,7 @@
     "id": "studded-leather-armor",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Studded Leather Armor",
+    "name": "Armadura de cuero tachonado",
     "description": "",
     "effects": [
       {
@@ -1748,7 +1748,7 @@
     "id": "three-dragon-ante",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Three-Dragon Ante",
+    "name": "Apuesta de los tres dragones",
     "description": "",
     "effects": [],
     "data": {
@@ -1765,7 +1765,7 @@
     "id": "trident",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Trident",
+    "name": "Tridente",
     "description": "",
     "effects": [],
     "data": {
@@ -1800,7 +1800,7 @@
     "id": "warhammer",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Warhammer",
+    "name": "Martillo de guerra",
     "description": "",
     "effects": [],
     "data": {
@@ -1830,7 +1830,7 @@
     "id": "war-pick",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "War Pick",
+    "name": "Pico de guerra",
     "description": "",
     "effects": [],
     "data": {
@@ -1860,7 +1860,7 @@
     "id": "whip",
     "packageId": "srd-2024",
     "type": "item",
-    "name": "Whip",
+    "name": "Látigo",
     "description": "",
     "effects": [],
     "data": {

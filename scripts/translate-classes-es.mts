@@ -25,6 +25,8 @@ const FILES = ["classes.json", "subclasses.json"].map(
 );
 
 type Section = {
+  // Nombre en español, como lo titula el SRD.
+  name: string;
   // Línea del SRD donde empieza la clase o la subclase. Los rasgos se buscan
   // desde ahí, así "Nivel 4: Mejora de característica" es la del guerrero y
   // no la del bárbaro.
@@ -35,6 +37,7 @@ type Section = {
 
 const SECTIONS: Record<string, Section> = {
   fighter: {
+    name: "Guerrero",
     start: "Rasgos de clase de guerrero",
     features: {
       "Fighting Style": "Estilo de combate",
@@ -49,6 +52,7 @@ const SECTIONS: Record<string, Section> = {
     },
   },
   wizard: {
+    name: "Mago",
     start: "Rasgos de clase de mago",
     features: {
       Spellcasting: "Lanzamiento de conjuros",
@@ -61,6 +65,7 @@ const SECTIONS: Record<string, Section> = {
     },
   },
   champion: {
+    name: "Campeón",
     start: "Subclase de guerrero: Campeón",
     features: {
       "Improved Critical": "Crítico mejorado",
@@ -68,6 +73,7 @@ const SECTIONS: Record<string, Section> = {
     },
   },
   evoker: {
+    name: "Evocador",
     start: "Subclase de mago: Evocador",
     features: {
       "Evocation Savant": "Experto en evocación",
@@ -153,6 +159,7 @@ async function main(): Promise<void> {
           : content.description;
       return {
         ...content,
+        name: section.name,
         description,
         data: { ...content.data, features },
       } as ClassLike;

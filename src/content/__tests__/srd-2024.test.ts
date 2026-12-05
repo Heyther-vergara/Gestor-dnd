@@ -207,6 +207,44 @@ describe("SRD 2024 package", () => {
     );
   });
 
+  // Los nombres viven en el contenido, en español (ADR 0038): antes estaban
+  // en una tabla aparte de format.ts.
+  it("names classes, subclasses, species and backgrounds in Spanish", () => {
+    expect(
+      [...classes, ...subclasses, ...species, ...backgrounds].map(
+        (c) => c.name,
+      ),
+    ).toEqual([
+      "Guerrero",
+      "Mago",
+      "Campeón",
+      "Evocador",
+      "Enano",
+      "Humano",
+      "Mediano",
+      "Acólito",
+      "Erudito",
+      "Soldado",
+    ]);
+  });
+
+  // SRD 5.2.1, tablas "Armas" y "Armaduras", y "Equipo de aventurero"
+  // ("Aljaba (1 po)", "Paquete de explorador de mazmorras (12 po)").
+  it("copies item names and texts from the Spanish SRD", () => {
+    const item = (id: string) => items.find((i) => i.id === id);
+    expect(item("longsword")?.name).toBe("Espada larga");
+    expect(item("studded-leather-armor")?.name).toBe(
+      "Armadura de cuero tachonado",
+    );
+    expect(item("ring-mail")?.name).toBe("Cota guarnecida");
+    expect(item("quiver")?.description).toBe(
+      "En una aljaba caben hasta 20 flechas.",
+    );
+    expect(item("dungeoneer-pack")?.description).toBe(
+      "Un paquete de explorador de mazmorras contiene los siguientes objetos: abrojos, 10 antorchas, cantimplora, cuerda, 2 frascos de aceite, mochila, palanqueta, raciones para 10 días y yesquero.",
+    );
+  });
+
   // SRD 5.2.1, tabla "Rasgos de mago", "Espacios de conjuro por cada nivel de
   // conjuro", niveles 1 a 5: 2 · 3 · 4 2 · 4 3 · 4 3 2.
   it("has the wizard spell slot table", () => {

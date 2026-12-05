@@ -1,11 +1,11 @@
 # 0038 — Resto del contenido del SRD en español
 
 - Fecha: 2026-12-03
-- Estado: aceptada (en curso: rasgos de clase y origen hechos)
+- Estado: aceptada
 
 ## Contexto
 
-Los conjuros ya muestran el texto oficial del SRD 5.2.1 en español (ADR 0031). El resto del contenido importado de 5e-bits sigue en inglés: rasgos de clase y subclase, rasgos de especie, trasfondos, dotes y objetos. Algunos nombres ya se ven en español gracias a la tabla `contentNamesEs` de `src/lib/format.ts`, pero los textos no.
+Los conjuros ya muestran el texto oficial del SRD 5.2.1 en español (ADR 0031). El resto del contenido importado de 5e-bits sigue en inglés: rasgos de clase y subclase, rasgos de especie, trasfondos, dotes y objetos. Algunos nombres ya se veían en español gracias a la tabla `contentNamesEs` de `src/lib/format.ts`, pero los textos no.
 
 ## Decisión
 
@@ -33,9 +33,17 @@ Los conjuros ya muestran el texto oficial del SRD 5.2.1 en español (ADR 0031). 
 - **Dotes:** nombre y texto completo, incluido "Repetible.", que 5e-bits había dejado fuera.
 - **La hoja muestra los rasgos de origen.** Antes los rasgos de especie y la dote del trasfondo solo aplicaban sus efectos y no se veían. `calculateSheet` ahora devuelve `originTraits` (nombre, texto y si viene de la especie o de la dote) y la hoja los muestra en "Rasgos de origen", igual que los rasgos de clase.
 
+### Objetos y nombres
+
+`scripts/translate-items-es.mts` (`pnpm content:items-es`).
+
+- **Nombres** de las 69 armas, armaduras, equipo y herramientas, de las tablas del SRD. El script comprueba que cada nombre aparezca en el texto. Algunos llevan una aclaración entre paréntesis que no es del SRD ("Amuleto (símbolo sagrado)", "Pergamino (hojas)"), igual que antes.
+- **Textos** del equipo de aventurero ("Aljaba (1 po)" → "En una aljaba caben hasta 20 flechas."). La lanza de caballería guarda la nota de la tabla "Armas" ("A dos manos (salvo montado)"). El libro de conjuros queda sin texto: el SRD 5.2.1 no lo tiene en "Equipo de aventurero", lo describe el rasgo del mago.
+- **Adiós a la tabla `contentNamesEs`.** Los scripts de clases y de origen también escriben el nombre en español de clases, subclases, especies y trasfondos. Así el contenido dice su propio nombre y `contentName()` ya no hace falta: el código usa `content.name`, igual que con el homebrew. Un efecto de esto: los mensajes que citan contenido del SRD ("El id "wizard" ya lo usa…") ahora dicen "Mago".
+
 ## Consecuencias
 
-- Hay que correr `pnpm content:classes-es` y `pnpm content:origins-es` después de `pnpm content:import`, igual que `content:spells-es`.
+- Hay que correr `pnpm content:spells-es`, `content:classes-es`, `content:origins-es` y `content:items-es` después de `pnpm content:import`. Si no, la app vuelve a mostrar nombres en inglés.
 - Los créditos dicen qué textos son los del SRD en español.
 - El PDF trae algunas palabras pegadas ("yrecuperas" en "Afinidad con la piedra"). Se dejan como están, igual que en ADR 0031.
 - El SRD en español usa lenguaje inclusivo en algunos ejemplos ("une mague"); se deja tal cual para no tocar el texto oficial.
