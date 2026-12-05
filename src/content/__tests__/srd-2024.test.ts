@@ -179,6 +179,34 @@ describe("SRD 2024 package", () => {
     );
   });
 
+  // SRD 5.2.1, "Atacante salvaje" (Dote de origen) y "Soldado"
+  // ("Competencia con herramientas: elige un tipo de juego").
+  it("copies the Spanish SRD text of feats and backgrounds", () => {
+    expect(feats.find((f) => f.id === "savage-attacker")).toMatchObject({
+      name: "Atacante salvaje",
+      description:
+        "Te has preparado para asestar golpes especialmente dañinos. Una vez por turno, cuando aciertes a un objetivo con un arma, podrás tirar dos veces los dados de daño del arma y usar el resultado que prefieras contra el objetivo.",
+    });
+    expect(
+      backgrounds.find((b) => b.id === "soldier")?.data.toolProficiency,
+    ).toBe("Elige un tipo de juego (consulta el capítulo “Equipo”)");
+  });
+
+  // SRD 5.2.1, "Mediano": Valiente, Agilidad de mediano, Fortuna, Sigiloso
+  // por naturaleza.
+  it("copies the Spanish SRD text of the species traits", () => {
+    const halfling = species.find((s) => s.id === "halfling");
+    expect(halfling?.data.traits.map((t) => t.name)).toEqual([
+      "Valiente",
+      "Agilidad de mediano",
+      "Fortuna",
+      "Sigiloso por naturaleza",
+    ]);
+    expect(halfling?.data.traits[2]?.description).toBe(
+      "Cuando saques un 1 en una prueba con d20, podrás repetir la tirada y deberás utilizar el nuevo resultado.",
+    );
+  });
+
   // SRD 5.2.1, tabla "Rasgos de mago", "Espacios de conjuro por cada nivel de
   // conjuro", niveles 1 a 5: 2 · 3 · 4 2 · 4 3 · 4 3 2.
   it("has the wizard spell slot table", () => {

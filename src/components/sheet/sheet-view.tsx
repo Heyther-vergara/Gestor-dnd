@@ -12,7 +12,7 @@ import type { ComputedSheet } from "@/rules-engine/engine";
 import { AbilityGrid } from "./ability-grid";
 import { ArmorWarnings } from "./armor-warnings";
 import { EquipmentList } from "./equipment-list";
-import { FeatureList } from "./feature-list";
+import { FeatureList, OriginTraitList } from "./feature-list";
 import { Foldout } from "./foldout";
 import { HitPoints } from "./hit-points";
 import { SheetHeader } from "./sheet-header";
@@ -203,6 +203,19 @@ export function SheetView({
               }
             >
               <FeatureList features={sheet.features} />
+            </Foldout>
+          )}
+
+          {sheet.originTraits.length > 0 && (
+            <Foldout
+              title="Rasgos de origen"
+              summary={
+                sheet.originTraits.length === 1
+                  ? "1 rasgo"
+                  : `${sheet.originTraits.length} rasgos`
+              }
+            >
+              <OriginTraitList traits={sheet.originTraits} />
             </Foldout>
           )}
         </div>
