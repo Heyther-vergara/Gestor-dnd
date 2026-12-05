@@ -3,7 +3,7 @@
     "id": "dwarf",
     "packageId": "srd-2024",
     "type": "species",
-    "name": "Dwarf",
+    "name": "Enano",
     "description": "",
     "effects": [],
     "data": {
@@ -56,7 +56,7 @@
     "id": "human",
     "packageId": "srd-2024",
     "type": "species",
-    "name": "Human",
+    "name": "Humano",
     "description": "",
     "effects": [],
     "data": {
@@ -88,7 +88,7 @@
     "id": "halfling",
     "packageId": "srd-2024",
     "type": "species",
-    "name": "Halfling",
+    "name": "Mediano",
     "description": "",
     "effects": [],
     "data": {

@@ -3,7 +3,7 @@
     "id": "champion",
     "packageId": "srd-2024",
     "type": "subclass",
-    "name": "Champion",
+    "name": "Campeón",
     "description": "Aspira a la excelencia física en combate.\nUn campeón se centra en desarrollar su destreza marcial en su incansable afán de victoria. Los campeones combinan un entrenamiento riguroso con un estado físico excelente para asestar golpes devastadores, resistir ante el peligro y alcanzar la gloria. Ya sea en una competición atlética o en una sangrienta batalla, los campeones luchan por coronarse como vencedores.",
     "effects": [],
     "data": {
@@ -28,7 +28,7 @@
     "id": "evoker",
     "packageId": "srd-2024",
     "type": "subclass",
-    "name": "Evoker",
+    "name": "Evocador",
     "description": "Crea efectos elementales explosivos.\nHaces hincapié en el estudio de la magia capaz de crear poderosos efectos elementales, como un frío penetrante, llamas abrasadoras, ácidos corrosivos, truenos reverberantes o violentos relámpagos. Algunos evocadores encuentran empleo en las fuerzas armadas, concretamente en los regimientos de artillería para destrozar ejércitos desde lejos. Otros emplean su poder para proteger a los demás y hay quienes los usan en su propio beneficio.",
     "effects": [],
     "data": {

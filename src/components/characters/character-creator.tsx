@@ -38,7 +38,6 @@ import {
   abilityNames,
   characterSubtitle,
   coinsText,
-  contentName,
   contentNameById,
   equipmentOptionText,
   feetToMeters,
@@ -284,7 +283,7 @@ function SpeciesStep({ draft, update }: StepProps) {
                 size: s.data.size.length === 1 ? null : draft.size,
               })
             }
-            title={contentName(s)}
+            title={s.name}
             detail={`${s.data.size.map((z) => sizeNames[z]).join(" o ")} · velocidad ${feetToMeters(s.data.speed)}`}
           />
         ))}
@@ -344,7 +343,7 @@ function ClassStep({ draft, update }: StepProps) {
                 spellbookIds: [],
               })
             }
-            title={contentName(c)}
+            title={c.name}
             detail={`Dado de golpe d${c.data.hitDie} · característica principal: ${c.data.primaryAbilities.map((a) => abilityNames[a].name).join(" o ")}`}
           />
         ))}
@@ -403,7 +402,7 @@ function BackgroundStep({ draft, update }: StepProps) {
                 backgroundEquipment: emptyEquipmentChoice(),
               })
             }
-            title={contentName(b)}
+            title={b.name}
             detail={`Habilidades: ${b.data.skillProficiencies.map((s) => skillNames[s]).join(" y ")} · sube ${b.data.abilityOptions.map((a) => abilityNames[a].short).join(", ")}`}
           />
         ))}
@@ -638,7 +637,7 @@ function EquipmentStep({ draft, update }: StepProps) {
     <>
       {cls && (
         <EquipmentOptions
-          legend={`Equipo de ${contentName(cls)}`}
+          legend={`Equipo de ${cls.name}`}
           name="class-equipment"
           options={cls.data.startingEquipment}
           choice={draft.classEquipment}
@@ -647,7 +646,7 @@ function EquipmentStep({ draft, update }: StepProps) {
       )}
       {background && (
         <EquipmentOptions
-          legend={`Equipo de ${contentName(background)}`}
+          legend={`Equipo de ${background.name}`}
           name="background-equipment"
           options={background.data.startingEquipment}
           choice={draft.backgroundEquipment}

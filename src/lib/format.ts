@@ -69,58 +69,6 @@ export const formatModifier = (value: number): string =>
 export const feetToMeters = (feet: number): string =>
   `${((feet / 5) * 1.5).toLocaleString("es", { maximumFractionDigits: 1 })} m`;
 
-// SRD 5.2.1 (español): nombres de clases, especies y trasfondos del paquete.
-// El contenido importado está en inglés; si falta uno, se usa ese nombre.
-const contentNamesEs: Record<string, string> = {
-  fighter: "Guerrero",
-  wizard: "Mago",
-  champion: "Campeón",
-  evoker: "Evocador",
-  dwarf: "Enano",
-  human: "Humano",
-  halfling: "Mediano",
-  acolyte: "Acólito",
-  sage: "Erudito",
-  soldier: "Soldado",
-  // Objetos del equipo inicial (ADR 0017). SRD 5.2.1 (español): "Equipo
-  // inicial" de cada clase y trasfondo, tablas "Armas", "Armaduras",
-  // "Equipo de aventurero" y "Herramientas".
-  "chain-mail": "Cota de malla",
-  "studded-leather-armor": "Armadura de cuero tachonado",
-  "shield-item": "Escudo",
-  greatsword: "Espadón",
-  flail: "Mangual",
-  javelin: "Jabalina",
-  scimitar: "Cimitarra",
-  shortsword: "Espada corta",
-  longbow: "Arco largo",
-  shortbow: "Arco corto",
-  spear: "Lanza",
-  dagger: "Daga",
-  quarterstaff: "Bastón",
-  arrows: "Flechas",
-  quiver: "Aljaba",
-  "dungeoneer-pack": "Paquete de explorador de mazmorras",
-  "scholars-pack": "Paquete de erudito",
-  spellbook: "Libro de conjuros",
-  book: "Libro",
-  parchment: "Pergamino (hojas)",
-  robe: "Túnica",
-  "calligraphers-supplies": "Suministros de calígrafo",
-  "healers-kit": "Útiles de sanador",
-  "clothes-travelers": "Ropas de viaje",
-  amulet: "Amuleto (símbolo sagrado)",
-  emblem: "Emblema (símbolo sagrado)",
-  reliquary: "Relicario (símbolo sagrado)",
-  dragonchess: "Ajedrez dragón",
-  "three-dragon-ante": "Apuesta de los tres dragones",
-  dice: "Dados",
-  "playing-cards": "Naipes",
-};
-
-export const contentName = (content: { id: string; name: string }): string =>
-  contentNamesEs[content.id] ?? content.name;
-
 // SRD 5.2.1 (español), "Tamaño" en cada especie.
 export const sizeNames: Record<"tiny" | "small" | "medium" | "large", string> =
   {
@@ -137,7 +85,7 @@ export function characterSubtitle(
 ): string {
   const nameOf = (id: string) => {
     const content = index.get(id);
-    return content ? contentName(content) : id;
+    return content ? content.name : id;
   };
   return [
     nameOf(character.speciesId),
@@ -153,7 +101,7 @@ export function characterSubtitle(
 // Nombre en español de un id de contenido, o el id si no está en el paquete.
 export function contentNameById(id: string, index: ContentIndex): string {
   const content = index.get(id);
-  return content ? contentName(content) : id;
+  return content ? content.name : id;
 }
 
 // "A, B y C".

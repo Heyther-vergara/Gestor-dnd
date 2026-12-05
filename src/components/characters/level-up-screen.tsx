@@ -9,7 +9,7 @@ import { SpellChoiceList } from "@/components/spells/spell-choice-list";
 import { Button } from "@/components/ui/button";
 import { toSavedCharacter, writeSavedCharacter } from "@/lib/character-storage";
 import { loadAndSync } from "@/lib/character-sync";
-import { abilityNames, contentName } from "@/lib/format";
+import { abilityNames } from "@/lib/format";
 import {
   applyLevelUp,
   emptyLevelUpDraft,
@@ -140,7 +140,7 @@ function LevelUpForm({
     [character, index],
   );
   const cls = index.get(plan.classId);
-  const className = cls ? contentName(cls) : plan.classId;
+  const className = cls ? cls.name : plan.classId;
 
   async function save() {
     const result = applyLevelUp(character, plan, draft, index);
@@ -239,7 +239,7 @@ function LevelUpForm({
               onChange={() =>
                 setDraft((d) => ({ ...d, subclassId: subclass.id }))
               }
-              title={contentName(subclass)}
+              title={subclass.name}
               detail={subclass.data.features
                 .filter((f) => f.level <= plan.level)
                 .map((f) => f.name)

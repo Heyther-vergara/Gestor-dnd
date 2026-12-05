@@ -31,9 +31,10 @@ const file = (name: string) =>
 // Nombre en inglés (el de 5e-bits) → nombre del rasgo en el SRD en español.
 const SPECIES: Record<
   string,
-  { intro: string; traits: Record<string, string> }
+  { name: string; intro: string; traits: Record<string, string> }
 > = {
   dwarf: {
+    name: "Enano",
     intro: "Como enano, tienes estos atributos especiales:",
     traits: {
       "Darkvision (120 ft.)": "Visión en la oscuridad",
@@ -43,6 +44,7 @@ const SPECIES: Record<
     },
   },
   human: {
+    name: "Humano",
     intro: "Como humano, tienes estos atributos especiales:",
     traits: {
       Resourceful: "Ingenioso",
@@ -51,6 +53,7 @@ const SPECIES: Record<
     },
   },
   halfling: {
+    name: "Mediano",
     intro: "Como mediano, tienes estos atributos especiales:",
     traits: {
       Brave: "Valiente",
@@ -176,7 +179,7 @@ async function main(): Promise<void> {
       }
       return { ...trait, name, description };
     });
-    return { ...s, data: { ...s.data, traits } };
+    return { ...s, name: config.name, data: { ...s.data, traits } };
   });
 
   const backgrounds = JSON.parse(
@@ -189,7 +192,7 @@ async function main(): Promise<void> {
       problems.push(`${b.id}: falta "Competencia con herramientas"`);
       return b;
     }
-    return { ...b, data: { ...b.data, toolProficiency: tool } };
+    return { ...b, name, data: { ...b.data, toolProficiency: tool } };
   });
 
   const feats = JSON.parse(
