@@ -1,3 +1,11 @@
 allowBuilds:
   sharp: false
   unrs-resolver: false
+
+# Parches de seguridad para dependencias indirectas de desarrollo (ESLint y
+# herramientas de tipos). Alertas de Dependabot de cross-spawn (inyección de
+# comandos en Windows) y minimatch (ReDoS y escape). Quitar cuando los paquetes
+# que las traen ya pidan versiones corregidas.
+overrides:
+  cross-spawn@<7.1.1: ^7.1.2
+  minimatch@>=10.0.0 <11.0.10: ^11.0.10
